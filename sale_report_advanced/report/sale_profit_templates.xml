@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    Template for sale report -->
+    <template id="sale_report_view">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t class="page">
+                    <div class="oe_structure"/>
+                    <center>
+                        <b>
+                            <h3>Sales Profit Report</h3>
+                        </b>
+                    </center>
+                    <t t-if="from_date and to_date">
+                        <center>
+                            <span t-esc="from_date"/>
+                            To
+                            <span t-esc="to_date"/>
+                        </center>
+                    </t>
+                    <t>
+                        <t t-foreach="product_data.values()" t-as="product">
+                            <center>
+                                <b>
+                                    <span t-if="product.get('name')" t-esc="product['name']"/>
+                                </b>
+                            </center>
+                            <t t-set="total_quantity" t-value="product['quantity']"/>
+                            <t t-set="total_cost" t-value="product['cost']"/>
+                            <t t-set="total_price" t-value="product['price']"/>
+                            <t t-set="total_profit" t-value="product['profit']"/>
+                            <t t-set="total_margin" t-value="product['price'] - product['cost']"/>
+                            <br/>
+                            <table class="table table-condensed">
+                                <thead>
+                                    <tr>
+                                        <th>Total Quantity</th>
+                                        <th>Total Cost</th>
+                                        <th>Total Price</th>
+                                        <th>Total Profit</th>
+                                        <th>Total Margin</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <span t-esc="total_quantity"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="total_cost"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="total_price"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="total_profit"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="total_margin"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

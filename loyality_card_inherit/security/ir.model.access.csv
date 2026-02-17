@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_loyality_card_inherit_loyality_card_inherit,loyality_card_inherit.loyality_card_inherit,model_loyality_card_inherit_loyality_card_inherit,base.group_user,1,1,1,1

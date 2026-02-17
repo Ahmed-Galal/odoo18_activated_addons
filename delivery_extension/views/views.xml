@@ -1,0 +1,127 @@
+<odoo>
+    <data>
+        <!-- explicit list view definition -->
+        <!-- Form view inheritance to add new fields -->
+        <record id="view_picking_form_inherit" model="ir.ui.view">
+            <field name="name">stock.picking.form.inherit</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="inside">
+                    <group>
+                        <field name="delivery_address"/>
+                        <field name="awb_number"/>
+                        <field name="delivery_date_smsa"/>
+                        <field name="receive_date"/>
+                    </group>
+                </xpath>
+                <xpath expr="//field[@name='location_id']" position="after">
+                    <field name="order_seq_id"/>
+
+                    <field name="shipping_id"/>
+                </xpath>
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="is_scrapped"/>
+                    <field name="city"/>
+                    <field name="shipping_seq_id"/>
+                    <field name="shipping_status"/>
+
+                </xpath>
+                <xpath expr="//field[@name='date_done']" position="attributes">
+                    <attribute name="readonly">0</attribute>
+                </xpath>
+            </field>
+        </record>
+        <!-- Tree view inheritance to add new fields for bulk update -->
+        <record id="view_picking_tree_inherit" model="ir.ui.view">
+            <field name="name">stock.picking.tree.inherit</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.vpicktree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list" position="inside">
+                    <field name="partner_mobile" optional="hide"/>
+                    <field name="delivery_address" optional="hide"/>
+                    <field name="awb_number" optional="hide"/>
+                    <field name="delivery_date_smsa"/>
+                    <field name="order_seq_id"/>
+
+                    <field name="has_return"/>
+                    <field name="shipping_status"
+                           widget="badge" decoration-info="shipping_status == 'CANCELLED'"
+                           decoration-success="shipping_status == 'DELIVERED'"
+                           decoration-danger="shipping_status == 'RETURNED'"
+                    />
+
+                </xpath>
+            </field>
+        </record>
+        <record id="view_delivery_report_tree" model="ir.ui.view">
+            <field name="name">delivery.report.tree</field>
+            <field name="model">delivery.report</field>
+            <field name="arch" type="xml">
+                <list string="Delivery Report">
+                    <field name="delivery_date"/>
+                    <field name="shipping_id"/>
+                    <field name="customer_mobile"/>
+                    <field name="tracking_number"/>
+                    <field name="product_name"/>
+                    <field name="sku"/>
+                    <field name="ordered_qty"/>
+                    <field name="warehouse_id"/>
+                </list>
+            </field>
+        </record>
+        <record id="action_delivery_report" model="ir.actions.act_window">
+            <field name="name">Delivery Report</field>
+            <field name="res_model">delivery.report</field>
+            <field name="view_mode">tree,pivot</field>
+            <field name="help">Delivery Report with BOM details.</field>
+        </record>
+
+        <menuitem id="menu_delivery_report"
+                  name="Delivery Report"
+                  parent="stock.menu_warehouse_report"
+                  action="action_delivery_report"/>
+        <!-- actions opening views on models -->
+        <!--
+            <record model="ir.actions.act_window" id="delivery_extension.action_window">
+              <field name="name">delivery_extension window</field>
+              <field name="res_model">delivery_extension.delivery_extension</field>
+              <field name="view_mode">tree,form</field>
+            </record>
+        -->
+
+        <!-- server action to the one above -->
+        <!--
+            <record model="ir.actions.server" id="delivery_extension.action_server">
+              <field name="name">delivery_extension server</field>
+              <field name="model_id" ref="model_delivery_extension_delivery_extension"/>
+              <field name="state">code</field>
+              <field name="code">
+                action = {
+                  "type": "ir.actions.act_window",
+                  "view_mode": "tree,form",
+                  "res_model": model._name,
+                }
+              </field>
+            </record>
+        -->
+
+        <!-- Top menu item -->
+        <!--
+            <menuitem name="delivery_extension" id="delivery_extension.menu_root"/>
+        -->
+        <!-- menu categories -->
+        <!--
+            <menuitem name="Menu 1" id="delivery_extension.menu_1" parent="delivery_extension.menu_root"/>
+            <menuitem name="Menu 2" id="delivery_extension.menu_2" parent="delivery_extension.menu_root"/>
+        -->
+        <!-- actions -->
+        <!--
+            <menuitem name="List" id="delivery_extension.menu_1_list" parent="delivery_extension.menu_1"
+                      action="delivery_extension.action_window"/>
+            <menuitem name="Server to list" id="delivery_extension" parent="delivery_extension.menu_2"
+                      action="delivery_extension.action_server"/>
+        -->
+    </data>
+</odoo>

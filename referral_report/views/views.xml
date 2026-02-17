@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="referral_report.list">
+      <field name="name">referral_report list</field>
+      <field name="model">referral_report.referral_report</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </tree>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="referral_report.action_window">
+      <field name="name">referral_report window</field>
+      <field name="res_model">referral_report.referral_report</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="referral_report.action_server">
+      <field name="name">referral_report server</field>
+      <field name="model_id" ref="model_referral_report_referral_report"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="referral_report" id="referral_report.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="referral_report.menu_1" parent="referral_report.menu_root"/>
+    <menuitem name="Menu 2" id="referral_report.menu_2" parent="referral_report.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="referral_report.menu_1_list" parent="referral_report.menu_1"
+              action="referral_report.action_window"/>
+    <menuitem name="Server to list" id="referral_report" parent="referral_report.menu_2"
+              action="referral_report.action_server"/>
+-->
+  </data>
+</odoo>

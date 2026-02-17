@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="slo_station_management.counter_screen" owl="1">
+        <div class=" mt-3" style="height:100%;">
+            <div class="mb-2 row">
+                <h1>Counter 1</h1>
+            </div>
+            <div class="row" style="height:35%;">
+                <div class="col-8" style="background-color: blue; color: white">
+                    <h1>Section to Do</h1>
+                </div>
+                <div class="col-4" style="background-color: green; color: white">
+                    <h1>Section For Counter Ref</h1>
+                </div>
+            </div>
+            <div class="row " style="height:60%;">
+                <div class="col-6" style="background-color: yellow; color: white">
+                    <h1>Waiting Booking</h1>
+                </div>
+                <div class="col-6" style="background-color: red; color: white">
+                    <h1>Missing Booking</h1>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

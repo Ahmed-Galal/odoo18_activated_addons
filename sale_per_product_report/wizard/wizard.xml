@@ -1,0 +1,41 @@
+<odoo>
+    <record id="sale_per_product_report_wizard_form" model="ir.ui.view">
+        <field name="name">sale.per.product.report.wizard.form</field>
+        <field name="model">sale.per.product.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Sale Product Report">
+                <sheet string="Sale Product Report">
+                    <group expand="0">
+                        <group expand="0" string="Choose dates to calculate report">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                    <group expand="0">
+                        <group expand="0" string="Products ">
+                            <field name="product_ids" widget="many2many_tags" options="{'no_create_edit': True}"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string='Export' name="open_report" type="object"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sale_per_product_report_wizard" model="ir.actions.act_window">
+        <field name="name">Sale Product Report</field>
+        <field name="res_model">sale.per.product.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="sale_per_product_report.sale_per_product_report_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="sale_per_product_report_menu" parent="sale.menu_sale_report"
+              name="Sale Product Report"
+              action="action_sale_per_product_report_wizard"
+              sequence="35"/>
+</odoo>

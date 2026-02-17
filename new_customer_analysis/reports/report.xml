@@ -1,0 +1,243 @@
+<odoo>
+<template id="report_new_customer_analysis">
+        <main>
+            <style>
+                /* Basic styling for tables */
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin: 20px 0;
+                }
+                th, td {
+                    padding: 10px;
+                    border: 1px solid #ddd;
+                    text-align: left;
+                }
+                th {
+                    background-color: #f4f4f4;
+                }
+                tr:nth-child(even) {
+                    background-color: #f9f9f9;
+                }
+                h1 {
+                    font-size: 20px;
+                    color: #333;
+                    text-align: center;
+                    margin-top: 20px;
+                }
+                .no-data {
+                    text-align: center;
+                    font-style: italic;
+                }
+                .result-count {
+                    margin-top: 10px;
+                    font-weight: bold;
+                    text-align: center;
+                }
+            </style>
+
+            <!-- New Customers in Specific Period -->
+            <t t-if="doc['report_type'] == 'new_customers_period'">
+                <h1>New Customers in Specific Period</h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th> <!-- Index Column -->
+                            <th>Partner ID</th>
+                            <th>Order ID</th>
+                            <th>Mobile</th>
+                            <th>Order Date</th>
+                            <th>Order ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-if="doc.get('order_data')">
+                            <t t-set="counter" t-value="0"/>
+                            <t t-foreach="doc['order_data']" t-as="order">
+                                <tr>
+                                    <td>
+                                        <t t-esc="counter + 1"/>
+                                        <t t-set="counter" t-value="counter + 1"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="order['partner_id']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="order['name']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="order['mobile']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="order['date_order']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="order['id']"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td colspan="6" class="result-count">
+                                    Total Results: <t t-esc="len(doc['order_data'])"/>
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-if="not doc.get('order_data')">
+                            <tr>
+                                <td colspan="6" class="no-data">No data available</td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </t>
+
+            <!-- New Customers of Last Month Who Ordered Within 30 Days -->
+            <t t-if="doc['report_type'] == 'new_customers_last_month'">
+                <h1>New Customers of Last Month Who Ordered Within 30 Days of Their First Order</h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th> <!-- Index Column -->
+                            <th>Partner ID</th>
+                            <th>First Order Date</th>
+                            <th>Mobile</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-if="doc.get('order_data')">
+                            <t t-set="counter" t-value="0"/>
+                            <t t-foreach="doc['order_data']" t-as="order">
+                                <tr>
+                                    <td>
+                                        <t t-esc="counter + 1"/>
+                                        <t t-set="counter" t-value="counter + 1"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="order['partner_id']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="order['first_order_date']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="order['mobile']"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td colspan="4" class="result-count">
+                                    Total Results: <t t-esc="len(doc['order_data'])"/>
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-if="not doc.get('order_data')">
+                            <tr>
+                                <td colspan="4" class="no-data">No data available</td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </t>
+
+            <!-- New Customers of Last Month Premium -->
+            <t t-if="doc['report_type'] == 'new_customers_last_month_premium'">
+                <h1>New Customers of Last Month Who Ordered Within 30 Days of Their First Order and First Order Contains Premium Products</h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th> <!-- Index Column -->
+                            <th>Partner ID</th>
+                            <th>First Order Date</th>
+                            <th>Mobile</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-if="doc.get('order_data')">
+                            <t t-set="counter" t-value="0"/>
+                            <t t-foreach="doc['order_data']" t-as="order">
+                                <tr>
+                                    <td>
+                                        <t t-esc="counter + 1"/>
+                                        <t t-set="counter" t-value="counter + 1"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="order['partner_id']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="order['first_order_date']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="order['mobile']"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td colspan="4" class="result-count">
+                                    Total Results: <t t-esc="len(doc['order_data'])"/>
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-if="not doc.get('order_data')">
+                            <tr>
+                                <td colspan="4" class="no-data">No data available</td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </t>
+        </main>
+    </template>
+
+    <!-- Record Definitions -->
+    <!-- HTML Report Action -->
+    <record id="action_new_customers_period_html" model="ir.actions.report">
+        <field name="name">New Customer Analysis - Period (HTML)</field>
+        <field name="type">qweb-html</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">new_customer_analysis.report_new_customer_analysis</field>
+        <field name="report_file">new_customer_analysis.report_new_customer_analysis</field>
+        <field name="model">new.customer.analysis.wizard</field>
+    </record>
+
+    <record id="action_new_customers_last_month_html" model="ir.actions.report">
+        <field name="name">New Customer Analysis - Last Month (HTML)</field>
+        <field name="type">qweb-html</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">new_customer_analysis.report_new_customer_analysis</field>
+        <field name="report_file">new_customer_analysis.report_new_customer_analysis</field>
+        <field name="model">new.customer.analysis.wizard</field>
+    </record>
+
+    <record id="action_new_customers_last_month_premium_html" model="ir.actions.report">
+        <field name="name">New Customer Analysis - Last Month Premium (HTML)</field>
+        <field name="type">qweb-html</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">new_customer_analysis.report_new_customer_analysis</field>
+        <field name="report_file">new_customer_analysis.report_new_customer_analysis</field>
+        <field name="model">new.customer.analysis.wizard</field>
+    </record>
+
+    <!-- PDF Report Actions -->
+    <record id="action_new_customers_period" model="ir.actions.report">
+        <field name="name">New Customer Analysis - Period</field>
+        <field name="type">qweb-pdf</field>
+        <field name="report_name">new_customer_analysis.report_new_customer_analysis</field>
+        <field name="report_file">new_customer_analysis.report_new_customer_analysis</field>
+        <field name="model">new.customer.analysis.wizard</field>
+    </record>
+
+    <record id="action_new_customers_last_month" model="ir.actions.report">
+        <field name="name">New Customer Analysis - Last Month</field>
+        <field name="type">qweb-pdf</field>
+        <field name="report_name">new_customer_analysis.report_new_customer_analysis</field>
+        <field name="report_file">new_customer_analysis.report_new_customer_analysis</field>
+        <field name="model">new.customer.analysis.wizard</field>
+    </record>
+
+    <record id="action_new_customers_last_month_premium" model="ir.actions.report">
+        <field name="name">New Customer Analysis - Last Month Premium</field>
+        <field name="type">qweb-pdf</field>
+        <field name="report_name">new_customer_analysis.report_new_customer_analysis</field>
+        <field name="report_file">new_customer_analysis.report_new_customer_analysis</field>
+        <field name="model">new.customer.analysis.wizard</field>
+    </record>
+</odoo>

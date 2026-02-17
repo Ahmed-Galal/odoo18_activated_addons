@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_credit_note_reason_tree" model="ir.ui.view">
+        <field name="name">credit.note.reason.tree</field>
+        <field name="model">credit.note.reason</field>
+        <field name="arch" type="xml">
+            <tree string="Credit Note Reasons">
+                <field name="name"/>
+                <field name="action"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_credit_note_reason_form" model="ir.ui.view">
+        <field name="name">credit.note.reason.form</field>
+        <field name="model">credit.note.reason</field>
+        <field name="arch" type="xml">
+            <form string="Credit Note Reason">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="action"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action to open the Credit Note Reasons -->
+    <record id="action_credit_note_reason" model="ir.actions.act_window">
+        <field name="name">Credit Note Reasons</field>
+        <field name="res_model">credit.note.reason</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem id="menu_credit_note_reason"
+              name="Credit Note Reasons"
+              parent="sale.sale_order_menu"
+              action="action_credit_note_reason"
+              />
+</odoo>

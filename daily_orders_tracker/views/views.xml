@@ -1,0 +1,174 @@
+<odoo>
+    <template id="sale_order_report_template">
+        <main>
+            <div class="page">
+                <!-- Internal CSS -->
+                <style>
+                    .report-header {
+                    text-align: center;
+                    font-size: 24px;
+                    color: #71639E;
+                    margin-bottom: 20px;
+                    }
+                    .report-date-range {
+                    text-align: center;
+                    font-size: 14px;
+                    color: #555;
+                    margin-bottom: 20px;
+                    }
+                    .report-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 20px;
+                    text-align: center; /* Center-align table content */
+                    }
+                    .report-table th {
+                    background-color: #71639E;
+                    color: white;
+                    padding: 10px;
+                    }
+                    .report-table th:first-child,
+                    .report-table td:first-child {
+                    text-align: left;
+                    }
+                    .report-table td {
+                    padding: 10px;
+                    border-bottom: 1px solid #ddd;
+                    }
+                    .report-table tfoot td {
+                    font-weight: bold;
+                    }
+                    .report-table tfoot td:first-child {
+                    text-align: left;
+                    }
+                    .report-footer {
+                    text-align: right;
+                    font-size: 14px;
+                    color: #555;
+                    margin-top: 20px;
+                    }
+                </style>
+
+                <!-- Report Content -->
+                <h2 class="report-header">Daily Orders Report</h2>
+                <p class="report-date-range">
+                    Date Range:
+                    <span>
+                        <t t-esc="data['start_date']"/>
+                    </span>
+                    to
+                    <span>
+                        <t t-esc="data['end_date']"/>
+                    </span>
+                </p>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>New Customers</th>
+                            <th>% New</th>
+                            <th>Resub Customers</th>
+                            <th>% Resub</th>
+                            <th>Total Customers</th>
+                            <th>Total Sales (SAR)</th>
+                            <th>AOV (SAR)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="docs.items()" t-as="item">
+                            <td>
+                                <t t-esc="item[0]"/>
+                            </td>
+                            <td>
+                                <t t-esc="item[1]['new_customers']"/>
+                            </td>
+                            <td><t t-esc="item[1]['percent_new']"/>%
+                            </td>
+                            <td>
+                                <t t-esc="item[1]['resub_customers']"/>
+                            </td>
+                            <td><t t-esc="item[1]['percent_resub']"/>%
+                            </td>
+                            <td>
+                                <t t-esc="item[1]['total_customers']"/>
+                            </td>
+                            <td>
+                                <t t-esc="item[1]['sales']"/>
+                                SAR
+                            </td>
+                            <td>
+                                <t t-esc="item[1]['aov']"/>
+                                SAR
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td>Totals</td>
+                            <td>
+                                <!-- Sum of New Customers -->
+                                <t t-set="total_new_customers"
+                                   t-value="sum(d['new_customers'] for d in docs.values())"/>
+                                <t t-esc="total_new_customers"/>
+                            </td>
+                            <td>
+                                <!-- Percentage of New Customers -->
+                                <t t-set="total_customers" t-value="data['total_customers']"/>
+                                <t t-esc="round((total_new_customers / total_customers * 100),2) if total_customers else 0"/>%
+                            </td>
+                            <td>
+                                <!-- Sum of Resub Customers -->
+                                <t t-set="total_resub_customers"
+                                   t-value="sum(d['resub_customers'] for d in docs.values())"/>
+                                <t t-esc="total_resub_customers"/>
+                            </td>
+                            <td>
+                                <!-- Percentage of Resub Customers -->
+                                <t t-esc="round((total_resub_customers / total_customers * 100),2) if total_customers else 0"/>%
+                            </td>
+                            <td>
+                                <!-- Total Customers -->
+                                <t t-esc="total_customers"/>
+                            </td>
+                            <td>
+                                <!-- Total Sales -->
+                                <t t-esc="data['total_sales']"/>
+                            </td>
+                            <td>
+                                <!-- Total AOV -->
+                                <t t-esc="data['total_aov']"/>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <p class="report-footer">
+                    Generated on:
+                    <span>
+                        <t t-esc="data['today_date']"/>
+                    </span>
+                    <br/>
+                    Total AOV:
+                    <span>
+                        <t t-esc="data['footer_total_aov']"/>
+                    </span>
+                </p>
+            </div>
+        </main>
+    </template>
+    <record id="sale_order_report_action" model="ir.actions.report">
+        <field name="name">Daily Orders Tracker</field>
+        <field name="type">qweb-html</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">daily_orders_tracker.sale_order_report_template</field>
+        <field name="report_file">daily_orders_tracker.sale_order_report_template</field>
+        <field name="model">sale.order.report.wizard</field>
+    </record>
+    <record id="sale_order_report_action_pdf" model="ir.actions.report">
+        <field name="name">Daily Orders Tracker</field>
+        <field name="type">qweb-pdf</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">daily_orders_tracker.sale_order_report_template</field>
+        <field name="report_file">daily_orders_tracker.sale_order_report_template</field>
+        <field name="model">sale.order.report.wizard</field>
+    </record>
+</odoo>

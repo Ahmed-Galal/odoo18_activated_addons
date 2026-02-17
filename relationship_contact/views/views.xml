@@ -1,0 +1,71 @@
+<odoo>
+    <record id="loyalty_program_view_form_inherit_referral_coupons" model="ir.ui.view">
+        <field name="name">loyalty.program.view.form.inherit.referral.coupons</field>
+        <field name="model">loyalty.program</field>
+        <field name="inherit_id" ref="loyalty.loyalty_program_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Insert the uses_wallet field just below the program_type field -->
+            <xpath expr="//field[@name='program_type']" position="after">
+                <group>
+                    <field name="uses_wallet" string="Uses Wallet"/>
+                    <field name="apply_on_first_order_only" string="Apply on first order"/>
+                    <field name="is_new_customer" string="New Customers"/>
+                    <field name="next_order" string="Next Order"/>
+                    <field name="can_use_in_dropship" string="Can use in dropshipping"/>
+                </group>
+            </xpath>
+            <xpath expr="//header/button[@name='615'][1]" position="replace">
+                <!-- Adjust the visibility condition to show for both 'referral' and 'coupons' -->
+                <button name="615" string="Generate Coupons" class="btn-primary" type="action"
+                        invisible="program_type not in ('coupons','referral')"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_partner_form_referrer" model="ir.ui.view">
+        <field name="name">res.partner.form.referrer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet//group" position="after">
+                <group string="Referral Information">
+                    <field name="referrer_id"/>
+                    <field name="referees_ids" widget="many2many_tags"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Form View -->
+    <record id="view_loyalty_card_form_inherit" model="ir.ui.view">
+        <field name="name">loyalty.card.form.inherit</field>
+        <field name="model">loyalty.card</field>
+        <field name="inherit_id"
+               ref="loyalty.loyalty_card_view_form"/> <!-- Ensure this references the correct existing view -->
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='expiration_date']" position="after">
+                <!-- Referee Partner IDs -->
+                <field name="program_type"/>
+                <field name="referee_partner_ids" widget="many2many_tags" options="{'no_create': True}"
+                       invisible="program_type not in ['referral']"
+                />
+
+
+                <!-- Referee Used Checkbox -->
+                <field name="wallet_referrer"
+                       invisible="program_type not in ['referral']"
+                />
+
+                <field name="active_wallet_referrer"
+                       invisible="program_type not in ['referral']"
+                />
+                <field name="is_used"
+                       invisible="program_type not in ['ewallet']"
+                />
+                <field name="coupon_referral_code"
+                       invisible="program_type not in ['ewallet']"
+                />
+
+            </xpath>
+        </field>
+    </record>
+</odoo>

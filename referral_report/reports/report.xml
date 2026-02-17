@@ -1,0 +1,149 @@
+<odoo>
+    <!-- Referral Report Template -->
+    <template id="referral_report_template">
+        <main>
+            <style>
+                /* Styling for tables and headers */
+                table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+                }
+                th, td {
+                padding: 10px;
+                border: 1px solid #ddd;
+                text-align: left;
+                width: 11%; /* Set equal width for all columns */
+                }
+                th {
+                background-color: #71639E;
+                text-align: center;
+                color:white}
+                tr:nth-child(even) {
+                background-color: #f9f9f9;
+                }
+                h1 {
+                font-size: 20px;
+                color: #333;
+                text-align: center;
+                margin-top: 20px;
+                }
+                .no-data {
+                text-align: center;
+                font-style: italic;
+                }
+                .result-count {
+                margin-top: 10px;
+                font-weight: bold;
+                text-align: center;
+                }
+            </style>
+
+            <!-- Referral Report Header -->
+            <h1>Referral Report</h1>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>New Customers (Referral)</th>
+                        <th>Total Referral Coupons</th>
+                        <th>Referral Conversion Rate (%)</th>
+                        <th>Referral AOV</th>
+                        <th>Non-Referral AOV</th>
+                        <th>Referral to Non-Referral AOV Ratio (%)</th>
+                        <th>Non-Referral NEW customer AOV</th>
+                        <th>Referral to Non-Referral New customer AOV Ratio (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Display the report data -->
+                    <t t-if="doc">
+                        <t t-foreach="doc" t-as="row">
+                            <tr>
+                                <td>
+                                    <t t-esc="row['report_date']"/>
+                                </td>
+                                <td>
+                                    <t t-esc="row['new_customers_referral'] or 0"/>
+                                </td>
+                                <td>
+                                    <t t-esc="row['total_referral_coupons'] or 0"/>
+                                </td>
+                                <td>
+                                    <t t-esc="row['referral_conversion_rate']"/>%
+                                </td>
+                                <td>
+                                    <t t-esc="row['referral_aov']"/>
+                                    SAR
+                                </td>
+                                <td>
+                                    <t t-esc="row['non_referral_aov']"/>
+                                    SAR
+                                </td>
+                                <td>
+                                    <t t-esc="row['referral_to_non_referral_aov_ratio']"/>%
+                                </td>
+                                <td>
+                                    <t t-esc="row['non_referral_new_customer_aov']"/>
+                                    SAR
+                                </td>
+                                <td>
+                                    <t t-esc="row['referral_to_non_new_referral_aov_ratio']"/>%
+                                </td>
+                            </tr>
+                        </t>
+                        <!-- Footer row for totals and averages -->
+                        <tr class="footer-row">
+                            <td>Totals / Averages</td>
+                            <td>
+                                <t t-esc="sum(row['new_customers_referral'] for row in doc)"/>
+                            </td>
+                            <td>
+                                <t t-esc="sum(row['total_referral_coupons'] for row in doc)"/>
+                            </td>
+                            <td>
+                                <t t-esc="round(sum(row['referral_conversion_rate'] for row in doc) / len(doc),2) if doc else 0"/>
+                                %
+                            </td>
+                            <td>
+                                <t t-esc="round(sum(row['referral_aov'] for row in doc) / len(doc),2) if doc else 0"/>
+                                SAR
+                            </td>
+                            <td>
+                                <t t-esc="round(sum(row['non_referral_aov'] for row in doc) / len(doc),2) if doc else 0"/>
+                                SAR
+                            </td>
+                            <td>
+                                <t t-esc="round(sum(row['referral_to_non_referral_aov_ratio'] for row in doc) / len(doc),2) if doc else 0"/>
+                                %
+                            </td>
+                            <td>
+                                <t t-esc="round(sum(row['non_referral_new_customer_aov'] for row in doc) / len(doc),2) if doc else 0"/>
+                                SAR
+                            </td>
+                            <td>
+                                <t t-esc="round(sum(row['referral_to_non_new_referral_aov_ratio'] for row in doc) / len(doc),2) if doc else 0"/>
+                                %
+                            </td>
+                        </tr>
+                    </t>
+                    <t t-if="not doc">
+                        <tr>
+                            <td colspan="9" class="no-data">No data available</td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </main>
+    </template>
+
+    <!-- Referral Report Action -->
+    <record id="referral_report_action" model="ir.actions.report">
+        <field name="name">Referral Report</field>
+        <field name="model">referral.report.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">referral_report.referral_report_template</field>
+        <field name="report_file">referral_report.referral_report_template</field>
+    </record>
+</odoo>

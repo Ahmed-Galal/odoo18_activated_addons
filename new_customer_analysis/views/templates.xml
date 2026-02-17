@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template id="report_new_customer_analysis">
+    <t t-esc="doc.report_type == 'new_customers_period'">
+        <h1>New Customers in Specific Period</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Partner ID</th>
+                    <th>Order ID</th>
+                    <th>Mobile</th>
+                    <th>Order Date</th>
+                    <th>Order ID</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="doc.order_data" t-as="order">
+                    <td>
+                        <t t-esc="order.partner_id[1]"/>
+                    </td>
+                    <td>
+                        <t t-esc="order.name"/>
+                    </td>
+                    <td>
+                        <t t-esc="order.mobile"/>
+                    </td>
+                    <td>
+                        <t t-esc="order.date_order.strftime('%Y-%m-%d')"/>
+                    </td>
+                    <td>
+                        <t t-esc="order.id"/>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </t>
+
+    <t t-esc="doc.report_type == 'new_customers_last_month'">
+        <h1>New Customers of Last Month Who Ordered Within 30 Days of Their First Order</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Partner ID</th>
+                    <th>First Order Date</th>
+                    <th>Mobile</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="doc.order_data" t-as="order">
+                    <td>
+                        <t t-esc="order.partner_id[1]"/>
+                    </td>
+                    <td>
+                        <t t-esc="order.first_order_date.strftime('%Y-%m-%d')"/>
+                    </td>
+                    <td>
+                        <t t-esc="order.mobile"/>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </t>
+
+    <t t-esc="doc.report_type == 'new_customers_last_month_premium'">
+        <h1>New Customers of Last Month Who Ordered Within 30 Days of Their First Order and First Order Contains
+            Premium Products
+        </h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Partner ID</th>
+                    <th>First Order Date</th>
+                    <th>Mobile</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="doc.order_data" t-as="order">
+                    <td>
+                        <t t-esc="order.partner_id[1]"/>
+                    </td>
+                    <td>
+                        <t t-esc="order.first_order_date.strftime('%Y-%m-%d')"/>
+                    </td>
+                    <td>
+                        <t t-esc="order.mobile"/>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </t>
+</template>

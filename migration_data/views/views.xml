@@ -1,0 +1,89 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="migration_data.list">
+      <field name="name">migration_data list</field>
+      <field name="model">imported.data</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="partner_name"/>
+          <field name="mobile"/>
+          <field name="email"/>
+          <field name="city"/>
+          <field name="product_reference"/>
+          <field name="product_price_exclude_vat"/>
+          <field name="product_vat_value"/>
+          <field name="product_price_include_vat"/>
+          <field name="order_status"/>
+          <field name="shipping"/>
+          <field name="order_id"/>
+          <field name="payment_status"/>
+          <field name="add_date"/>
+          <field name="updated_at"/>
+          <field name="product_id"/>
+        </tree>
+      </field>
+    </record>
+
+
+    <!-- actions opening views on models -->
+        <!-- Form view for ImportedData with file upload button -->
+        <record model="ir.ui.view" id="view_imported_data_form">
+            <field name="name">Imported Data Form</field>
+            <field name="model">imported.data</field>
+            <field name="arch" type="xml">
+                <form string="Imported Data">
+                    <group>
+                        <field name="data_file" filename="Data File"/>
+                        <button name="import_data_from_excel" string="Import Data from Excel" type="object" class="oe_highlight"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+        <!-- Menu item for Imported Data -->
+        <menuitem name="Imported Data" id="menu_imported_data_root"/>
+
+        <!-- Action to open Imported Data form view -->
+        <record model="ir.actions.act_window" id="action_imported_data_form">
+            <field name="name">Imported Data</field>
+            <field name="res_model">imported.data</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_imported_data_form"/>
+            <field name="target">current</field>
+        </record>
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="migration_data.action_server">
+      <field name="name">migration_data server</field>
+      <field name="model_id" ref="model_migration_data_migration_data"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+
+    <menuitem name="Migration Data" id="migration_data.menu_root"
+              action="action_imported_data_form"/>
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="migration_data.menu_1" parent="migration_data.menu_root"/>
+    <menuitem name="Menu 2" id="migration_data.menu_2" parent="migration_data.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="migration_data.menu_1_list" parent="migration_data.menu_1"
+              action="migration_data.action_window"/>
+    <menuitem name="Server to list" id="migration_data" parent="migration_data.menu_2"
+              action="migration_data.action_server"/>
+-->
+  </data>
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="station_management_root" name="Station Management" >
+        <!-- This Menu Item Must have a parent -->
+
+        <menuitem id="booking_categ" name="Booking"  action="slo_station_management.booking_action" sequence="0"/>
+        <menuitem id="booking_list_categ" name="Booking List"  action="slo_station_management.action_booking_list" sequence="10"/>
+        <menuitem id="counter_categ" name="Counter"  action="slo_station_management.action_counter" sequence="15"/>
+
+
+        <menuitem id="station_management_categ" name="Configuration" sequence="5">
+            <!-- This Menu Item must have a parent and an action -->
+            <menuitem id="car_categ" name="Car"  action="fleet.fleet_vehicle_action" sequence="5"/>
+            <menuitem id="station_categ" name="Station"  action="slo_station_management.station_action" sequence="10"/>
+            <menuitem id="Lne_categ" name="Station Lane"  action="slo_station_management.station_lane_action" sequence="15"/>
+            <menuitem id="Gas_categ" name="Gas Pump"  action="slo_station_management.gas_pump_action" sequence="20"/>
+
+        </menuitem>
+
+    </menuitem>
+</odoo>

@@ -1,0 +1,330 @@
+<odoo>
+    <data>
+        <!-- product template -->
+        <record id="product_inherit_view" model="ir.ui.view">
+            <field name="name">product.template</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook/page[@name='general_information']/group[1]" position="after">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <group>
+                                <field name="dose"/>
+                                <field name="usage"/>
+                                <field name="description"/>
+                                <field name="unit_pack"/>
+                                <field name="unit_name"/>
+                            </group>
+                        </div>
+                        <div class="col-md-6">
+                            <group>
+                                <field name="dosage_month"/>
+                                <field name="brand_name"/>
+                                <field name="is_default_dose"/>
+                                <field name="actual_dose"/>
+                                <field name="image_url"/>
+                                <field name="discount_group_ids" widget="many2many_tags"/>
+                            </group>
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_discount_group_form" model="ir.ui.view">
+            <field name="name">discount.group.form</field>
+            <field name="model">discount.group</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <field name="is_active" widget="boolean_toggle" options='{"terminology": "active"}'/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_rule" type="object" string="View Rule"
+                                    class="oe_stat_button" icon="oi-studio"
+                                    invisible="discount_rule_id == False"/>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Group Name"/>
+                            </h1>
+                            <h2>
+                                <field name="description" placeholder="Group description"/>
+                            </h2>
+                            <h2>
+                                <field name="promotion_type" placeholder="Promotion Type"/>
+                            </h2>
+                        </div>
+
+                        <notebook>
+                            <!-- Main Configuration Tab -->
+                            <page string="Configuration">
+                                <group col="2" string="Bundle Details">
+                                    <field name="discount_rule_id" widget="many2one"
+                                           options="{'no_open': True, 'no_create': True}"/>
+                                    <field name="order_num"/>
+                                    <field name="platform_channel_ids" widget="many2many_checkboxes"/>
+                                    <field name="can_use_in_dropship"/>
+                                    <field name="is_exclusive"/>
+                                    <field name="max_allocations"/>
+
+                                </group>
+
+                                <group col="2" string="Discount Value">
+                                    <field name="discount_value"/>
+                                    <field name="discount_type"/>
+                                </group>
+
+                                <group col="2" string="Products">
+                                    <field name="owner_product_ids" widget="many2many_tags"
+                                           options="{'no_open': True}"/>
+                                    <field name="product_ids" widget="many2many_tags"
+                                           options="{'no_open': True}"/>
+                                    <field name="product_lines">
+                                        <tree editable="bottom">
+                                            <field name="product_id" required="1"/>
+                                            <field name="discount_group_id" invisible="1"/>
+                                            <field name="is_active" string="Active" readonly="1"/>
+                                            <field name="stock_status" string="Stock Status" readonly="1"/>
+                                            <field name="threshold_override"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                            </page>
+
+                            <!-- Availability Tab -->
+                            <page string="Availability">
+                                <group col="2" string="Time Constraints">
+                                    <field name="active_from" widget="datetime"/>
+                                    <field name="active_to" widget="datetime"/>
+                                </group>
+
+                                <group col="2" string="Stock Management"
+                                       invisible="discount_rule_id == False">
+                                    <field name="available_stock" readonly="1"/>
+                                    <field name="stock_status"
+                                           widget="badge"
+                                           decoration-info="stock_status == 'available'"
+                                           decoration-warning="stock_status == 'low_stock'"
+                                           decoration-danger="stock_status == 'out_of_stock'"
+                                           options="{
+                                               'classes': {
+                                                   'available': 'bg-success',
+                                                   'low_stock': 'bg-warning',
+                                                   'out_of_stock': 'bg-danger'
+                                               },
+                                               'text_map': {
+                                                   'available': 'In Stock',
+                                                   'low_stock': 'Low Stock',
+                                                   'out_of_stock': 'Out of Stock'
+                                               }
+                                           }"/>
+                                </group>
+                            </page>
+
+                            <!-- Advanced Tab -->
+                            <page string="Advanced" ainvisible="discount_rule_id == False">
+                                <group string="Status Information">
+                                    <field name="is_active" readonly="1" string="Active Status"/>
+                                    <field name="segment_type" string="User Segment"/>
+                                    <field name="order_count_min"
+                                           invisible='segment_type != "order_count"'/>
+                                    <field name="order_count_max"
+                                           invisible='segment_type != "order_count"'/>
+
+                                    <field name="user_segment_product_ids" widget="one2many"
+                                           invisible='segment_type != "product_count"'>
+                                        <tree editable="bottom">
+                                            <field name="product_id"/>
+                                            <field name="product_count_min"/>
+                                            <field name="product_count_max"/>
+                                        </tree>
+                                    </field>
+
+                                    <field name="city_name" invisible='segment_type != "city"'/>
+
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Discount Group Tree View -->
+        <record id="view_discount_group_tree" model="ir.ui.view">
+            <field name="name">discount.group.tree</field>
+            <field name="model">discount.group</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="owner_product_ids" widget="many2many_tags"/>
+                    <field name="product_ids" widget="many2many_tags"/>
+                    <field name="discount_value"/>
+                    <field name="discount_type"/>
+                    <field name="order_num"/>
+                    <field name="active_from" widget="datetime"/>
+                    <field name="active_to" widget="datetime"/>
+                    <field name="is_active" readonly="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Action and Menu Items (unchanged) -->
+        <record id="action_discount_group" model="ir.actions.act_window">
+            <field name="name">Discount Groups</field>
+            <field name="res_model">discount.group</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="view_discount_rule_form" model="ir.ui.view">
+            <field name="name">discount.rule.form</field>
+            <field name="model">discount.rule</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <field name="active" widget="boolean_toggle"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="active"/>
+                            <field name="discount_group_ids" widget="many2many_tags"/>
+                        </group>
+
+                        <notebook>
+                            <page string="Stock Handling">
+                                <group>
+                                    <field name="stock_handling"/>
+                                    <field name="threshold_value"
+                                           invisible="stock_handling !='threshold'"/>
+                                </group>
+                            </page>
+
+                            <page string="Expiration Criteria">
+                                <group>
+                                    <field name="expiration_criteria"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_discount_rule_tree" model="ir.ui.view">
+            <field name="name">discount.rule.tree</field>
+            <field name="model">discount.rule</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="stock_handling"/>
+                    <field name="expiration_criteria"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+        <record id="action_discount_rule" model="ir.actions.act_window">
+            <field name="name">Discount Rules</field>
+            <field name="res_model">discount.rule</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <!-- Action -->
+        <record id="action_discount_platform_channel" model="ir.actions.act_window">
+            <field name="name">Platform Channels</field>
+            <field name="res_model">discount.platform.channel</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p>
+                    Define available platform channels like "WEB" or "MOBILE_APP" to be used in discounts.
+                </p>
+            </field>
+        </record>
+
+        <!-- Tree View -->
+        <record id="view_discount_platform_channel_tree" model="ir.ui.view">
+            <field name="name">discount.platform.channel.tree</field>
+            <field name="model">discount.platform.channel</field>
+            <field name="arch" type="xml">
+                <tree string="Platform Channels">
+                    <field name="name"/>
+                    <field name="code"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_discount_platform_channel_form" model="ir.ui.view">
+            <field name="name">discount.platform.channel.form</field>
+            <field name="model">discount.platform.channel</field>
+            <field name="arch" type="xml">
+                <form string="Platform Channel">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <!-- Menu Structure -->
+
+        <menuitem id="menu_discount_group_root" name="Discount Groups"
+                  parent="sale.menu_sale_config" sequence="10"/>
+
+        <menuitem id="menu_discount_group" name="Discount Groups"
+                  parent="menu_discount_group_root" action="action_discount_group" sequence="10"/>
+
+        <menuitem id="menu_discount_rule" name="Discount Rules"
+                  parent="menu_discount_group_root" action="action_discount_rule" sequence="20"/>
+        <menuitem id="menu_discount_platform_channels" name="Platform Channels"
+                  parent="menu_discount_group_root"
+                  action="action_discount_platform_channel"
+                  sequence="20"/>
+
+        <!-- actions opening views on models -->
+        <!--
+            <record model="ir.actions.act_window" id="product_inherit.action_window">
+              <field name="name">product_inherit window</field>
+              <field name="res_model">product_inherit.product_inherit</field>
+              <field name="view_mode">tree,form</field>
+            </record>
+        -->
+
+        <!-- server action to the one above -->
+        <!--
+            <record model="ir.actions.server" id="product_inherit.action_server">
+              <field name="name">product_inherit server</field>
+              <field name="model_id" ref="model_product_inherit_product_inherit"/>
+              <field name="state">code</field>
+              <field name="code">
+                action = {
+                  "type": "ir.actions.act_window",
+                  "view_mode": "tree,form",
+                  "res_model": model._name,
+                }
+              </field>
+            </record>
+        -->
+
+        <!-- Top menu item -->
+        <!--
+            <menuitem name="product_inherit" id="product_inherit.menu_root"/>
+        -->
+        <!-- menu categories -->
+        <!--
+            <menuitem name="Menu 1" id="product_inherit.menu_1" parent="product_inherit.menu_root"/>
+            <menuitem name="Menu 2" id="product_inherit.menu_2" parent="product_inherit.menu_root"/>
+        -->
+        <!-- actions -->
+        <!--
+            <menuitem name="List" id="product_inherit.menu_1_list" parent="product_inherit.menu_1"
+                      action="product_inherit.action_window"/>
+            <menuitem name="Server to list" id="product_inherit" parent="product_inherit.menu_2"
+                      action="product_inherit.action_server"/>
+        -->
+    </data>
+</odoo>

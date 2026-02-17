@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_discount_group,access_discount_group,model_discount_group,base.group_user,1,1,1,1
+access_discount_group_product,access_discount_group_product,model_discount_group_product,base.group_user,1,1,1,1
+access_discount_rule,access_discount_rule,model_discount_rule,base.group_user,1,1,1,1
+access_discount_group_product_condition,access_discount_group_product_condition,model_discount_group_product_condition,base.group_user,1,1,1,1
+access_discount_platform_channel,access_discount_platform_channel,model_discount_platform_channel,base.group_user,1,1,1,1

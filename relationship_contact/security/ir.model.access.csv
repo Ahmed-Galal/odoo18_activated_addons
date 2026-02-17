@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_relationship_contact_relationship_contact,relationship_contact.relationship_contact,model_relationship_contact_relationship_contact,base.group_user,1,1,1,1

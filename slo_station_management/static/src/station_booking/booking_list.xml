@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="slo_station_management.booking_list" owl="1">
+        <div class="container mt-3">
+            <h1>Station Arrived Booking</h1>
+<!--            <div class="row justify-content-between mt-3 mb-1">-->
+<!--                <div class="col-2">-->
+<!--                    <button class="btn-primary" t-on-click="doSomething">Do Something</button>-->
+<!--                </div>-->
+<!--                <div class="col-lg-3 ">-->
+<!--                    <input t-ref="search-input" type="text" placeholder="Search..." t-on-keyup="searchBooking"/>-->
+<!--                </div>-->
+
+<!--                <div class="col-lg-1 me-2">-->
+<!--                    <button class="btn-primary" t-on-click="searchBooking">Search</button>-->
+<!--                </div>-->
+
+<!--            </div>-->
+        </div>
+<!--        <div class="container" >-->
+<!--            <table class="table">-->
+<!--                <thead>-->
+<!--                    <tr>-->
+<!--                        <th scope="col">#</th>-->
+<!--                        <th scope="col">Name</th>-->
+<!--                        <th scope="col">Customer</th>-->
+<!--                        <th scope="col">Car</th>-->
+<!--                        <th scope="col">Station</th>-->
+<!--                        <th scope="col">Booking Date</th>-->
+<!--                        <th scope="col">State</th>-->
+<!--                    </tr>-->
+<!--                </thead>-->
+<!--                <tbody style="overflow: hidden">-->
+<!--                    <tr t-foreach="this.state.BookingList" t-as="booking" t-key="booking_index">-->
+<!--                        <td>-->
+<!--                            <input type="checkbox" t-att-check="state.isCheck" t-on-click="(e)=> this.toggleCheckbox(e, booking)"/>-->
+<!--                        </td>-->
+
+<!--                        <td t-esc="booking.name"/>-->
+<!--                        <td t-esc="booking.customer[1]"/>-->
+<!--                        <td t-esc="booking.car_id[1]"/>-->
+<!--                        <td t-esc="booking.station_id[1]"/>-->
+<!--                        <td t-esc="booking.booking_date"/>-->
+<!--                        <td ><span t-esc="booking.state" class="badge rounded-pill bg-primary text-white" />-->
+<!--                        </td>-->
+<!--                        <td>-->
+<!--                            <button class="btn btn-danger" t-on-click="(e)=> this.onDeleteBooking(booking) ">Delete</button>-->
+<!--                        </td>-->
+<!--                    </tr>-->
+
+<!--                </tbody>-->
+<!--            </table>-->
+<!--        </div>-->
+    </t>
+</templates>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_per_product_report_id" model="ir.actions.report">
+        <field name="name">Sale Product Report</field>
+        <field name="model">sale.per.product.report.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">sale_per_product_excel</field>
+        <field name="report_file">sale_per_product_excel</field>
+        <field name="binding_model_id" ref="sale_per_product_report.model_sale_per_product_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

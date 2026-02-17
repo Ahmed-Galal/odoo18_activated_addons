@@ -1,0 +1,36 @@
+<odoo>
+    <record id="flash_report_wizard_form" model="ir.ui.view">
+        <field name="name">flash.report.wizard.form</field>
+        <field name="model">flash.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Flash Report">
+                <sheet string="Flash Report">
+                    <group expand="0">
+                        <group expand="0" string="Choose dates to calculate report">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string='Export' name="open_report" type="object"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_flash_report_wizard" model="ir.actions.act_window">
+        <field name="name">Flash Report</field>
+        <field name="res_model">flash.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="flash_report.flash_report_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="flash_report_menu" parent="sale.menu_sale_report"
+              name="Flash Report"
+              action="action_flash_report_wizard"
+              sequence="45"/>
+</odoo>

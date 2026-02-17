@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_retention_report,retention_report.retention.report,model_retention_report,,1,1,1,1
+access_retention.report.wizard,retention_report.retention.report.wizard,model_retention_report_wizard,,1,1,1,1

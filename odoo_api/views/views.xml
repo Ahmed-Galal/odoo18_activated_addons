@@ -1,0 +1,15 @@
+<odoo>
+    <record id="view_loyalty_card_tree_inherit" model="ir.ui.view">
+        <field name="name">loyalty.card.tree.inherit</field>
+        <field name="model">loyalty.card</field>
+        <field name="inherit_id" ref="loyalty.loyalty_card_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+
+
+                <field name="last_activity" widget="badge" decoration-success="last_activity != ''"/>
+
+            </xpath>
+        </field>
+    </record>
+</odoo>

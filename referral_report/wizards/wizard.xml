@@ -1,0 +1,35 @@
+<odoo>
+    <!-- Referral Report Wizard Form View -->
+    <record id="view_referral_report_wizard_form" model="ir.ui.view">
+        <field name="name">referral.report.wizard.form</field>
+        <field name="model">referral.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Referral Report">
+                <group>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                </group>
+                <footer>
+                    <!-- Button to generate the report -->
+                    <button string="Generate Report" type="object" name="generate_report" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action to open the wizard form -->
+    <record id="action_referral_report_wizard" model="ir.actions.act_window">
+        <field name="name">Referral Report Wizard</field>
+        <field name="res_model">referral.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_referral_report_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu item for the wizard -->
+    <menuitem id="menu_referral_report_wizard"
+              name="Referral Report"
+              parent="sale.menu_sale_report"
+              action="action_referral_report_wizard"/>
+</odoo>

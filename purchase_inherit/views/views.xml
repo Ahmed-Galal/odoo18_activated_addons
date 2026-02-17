@@ -1,0 +1,100 @@
+<odoo>
+    <data>
+        <record id="view_purchase_order_form_department" model="ir.ui.view">
+            <field name="name">purchase.order.form.department</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+            <data>
+                <!-- Add the department field to the form view -->
+                <xpath expr="//sheet/group[1]" position="inside">
+                    <group>
+                        <field name="department_id" string="Department"/>
+                    </group>
+                </xpath>
+
+                <!-- Disable creating a new vendor -->
+                <xpath expr="//sheet/group/group/field[@name='partner_id']" position="attributes">
+                    <attribute name="options">{'no_create_edit': True}</attribute>
+                    <attribute name="can_create">0</attribute>
+                </xpath>
+            </data>
+            </field>
+        </record>
+        <record id="view_purchase_order_tree_department" model="ir.ui.view">
+            <field name="name">purchase.order.tree.department</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+            <field name="arch" type="xml">
+                <!-- Add the department field to the list (tree) view -->
+                <xpath expr="//list" position="inside">
+                    <field name="department_id" string="Department"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_users_form_department" model="ir.ui.view">
+            <field name="name">res.users.form.department</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <!-- Insert the department field in the form view -->
+                <xpath expr="//group//field[@name='partner_id']" position="after">
+                    <field name="department_ids" widget="many2many_tags" options="{'no_create': True}"
+                           string="Departments"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="res_partner_view_purchase_account_buttons_inherit" model="ir.ui.view">
+            <field name="name">res.partner.view.purchase.account.buttons.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="purchase.res_partner_view_purchase_account_buttons"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='553']" position="attributes">
+                    <attribute name="groups">account.group_account_manager</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- actions opening views on models -->
+        <!--
+            <record model="ir.actions.act_window" id="purchase_inherit.action_window">
+              <field name="name">purchase_inherit window</field>
+              <field name="res_model">purchase_inherit.purchase_inherit</field>
+              <field name="view_mode">tree,form</field>
+            </record>
+        -->
+
+        <!-- server action to the one above -->
+        <!--
+            <record model="ir.actions.server" id="purchase_inherit.action_server">
+              <field name="name">purchase_inherit server</field>
+              <field name="model_id" ref="model_purchase_inherit_purchase_inherit"/>
+              <field name="state">code</field>
+              <field name="code">
+                action = {
+                  "type": "ir.actions.act_window",
+                  "view_mode": "tree,form",
+                  "res_model": model._name,
+                }
+              </field>
+            </record>
+        -->
+
+        <!-- Top menu item -->
+        <!--
+            <menuitem name="purchase_inherit" id="purchase_inherit.menu_root"/>
+        -->
+        <!-- menu categories -->
+        <!--
+            <menuitem name="Menu 1" id="purchase_inherit.menu_1" parent="purchase_inherit.menu_root"/>
+            <menuitem name="Menu 2" id="purchase_inherit.menu_2" parent="purchase_inherit.menu_root"/>
+        -->
+        <!-- actions -->
+        <!--
+            <menuitem name="List" id="purchase_inherit.menu_1_list" parent="purchase_inherit.menu_1"
+                      action="purchase_inherit.action_window"/>
+            <menuitem name="Server to list" id="purchase_inherit" parent="purchase_inherit.menu_2"
+                      action="purchase_inherit.action_server"/>
+        -->
+    </data>
+</odoo>

@@ -1,0 +1,13 @@
+<!-- views/stock_warehouse_view.xml -->
+<odoo>
+    <record id="view_warehouse_form_inherit_vendor_stock" model="ir.ui.view">
+        <field name="name">stock.warehouse.form.vendor.stock</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="is_vendor_stock"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

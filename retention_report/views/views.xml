@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Form view for Retention Report Wizard -->
+    <record id="view_retention_report_wizard_form" model="ir.ui.view">
+        <field name="name">retention.report.wizard.form</field>
+        <field name="model">retention.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Retention Report">
+                <group>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <footer>
+                    <button name="generate_report" type="object" string="Generate Report" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+                <group>
+                    <field name="report_file" filename="file_name" readonly="1"/>
+                    <field name="file_name" readonly="1"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action to open the wizard -->
+    <record id="action_retention_report" model="ir.actions.act_window">
+        <field name="name">Retention Report</field>
+        <field name="res_model">retention.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_retention_report_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu item to access the Retention Report Wizard -->
+    <menuitem id="menu_retention_report" name="Retention Report" parent="sale.sale_order_menu" action="action_retention_report"/>
+</odoo>

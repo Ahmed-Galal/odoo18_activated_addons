@@ -1,0 +1,286 @@
+<odoo>
+    <record id="view_dashboard_data_dashboard" model="ir.ui.view">
+        <field name="name">dashboard.data.dashboard</field>
+        <field name="model">new.customer.analysis.summary</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard Data" create="false" delete="false">
+                <header>
+                    <div class="header_wrapper">
+                        <div class="header_fields">
+                            <div class="field_wrapper">
+                                <label for="start_date">Start Date:</label>
+                                <field name="start_date" string="Start Date"/>
+                            </div>
+                            <div class="field_wrapper">
+                                <label for="end_date">End Date:</label>
+                                <field name="end_date" string="End Date"/>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+                <sheet>
+                    <div class="o_dashboard">
+                        <div class="o_dashboard_row">
+                            <!-- Total Orders Card -->
+                            <div class="o_dashboard_column">
+                                <div class="dashboard_card card_total_orders">
+                                    <h3>Total Orders</h3>
+                                    <div class="centered_value percentage_value">
+                                        <field name="total_orders"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Care Package Subscription Rate -->
+                            <div class="o_dashboard_column">
+                                <div class="dashboard_card card_total_premium_orders">
+                                    <h3>Care Package Subscription Rate</h3>
+                                    <div class="centered_value percentage_value">
+                                        <field name="percentage_total_premium_orders" widget="percentage"/>
+                                    </div>
+                                    <h2 class="bottom_left_value">
+                                        <field name="total_premium_orders"/>
+                                    </h2>
+                                </div>
+                            </div>
+
+                            <!-- Total New Customers Card -->
+                            <div class="o_dashboard_column">
+                                <div class="dashboard_card card_new_customers">
+                                    <h3>Total New Customers</h3>
+                                    <div class="centered_value percentage_value">
+                                        <field name="total_new_customers"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- M+1 Retention Card -->
+                            <div class="o_dashboard_column">
+                                <div class="dashboard_card card_within_30_days">
+                                    <h3>M+1 Retention</h3>
+                                    <div class="centered_value percentage_value">
+                                        <field name="percentage_within_30_days" widget="percentage"/>
+                                    </div>
+                                    <h2 class="bottom_left_value">
+                                        <field name="total_within_30_days"/>
+                                    </h2>
+                                </div>
+                            </div>
+
+                            <!-- M+1 Care Package Retention Card -->
+                            <div class="o_dashboard_column">
+                                <div class="dashboard_card card_premium_reorders">
+                                    <h3>M+1 Care Package Retention</h3>
+                                    <div class="centered_value percentage_value">
+                                        <field name="percentage_premium_within_30_days" widget="percentage"/>
+                                    </div>
+                                    <h2 class="bottom_left_value">
+                                        <field name="total_premium_reorders"/>
+                                    </h2>
+                                </div>
+                            </div>
+
+                            <!-- Total New Premium Orders Card -->
+                            <div class="o_dashboard_column">
+                                <div class="dashboard_card card_new_premium_orders">
+                                    <h3>Total New Premium Orders</h3>
+                                    <div class="centered_value percentage_value">
+                                        <field name="total_new_premium_orders"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- New Referral Users Card -->
+                            <div class="o_dashboard_column">
+                                <div class="dashboard_card card_new_referral_users">
+                                    <h3>Total New Referral Users</h3>
+                                    <div class="centered_value percentage_value">
+                                        <field name="new_referral_users"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Referred AOV Card -->
+                            <div class="o_dashboard_column">
+                                <div class="dashboard_card card_referred_aov">
+                                    <h3>Referred AOV</h3>
+                                    <div class="centered_value percentage_value">
+                                        <field name="referred_aov"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Non-Referred AOV Card -->
+                            <div class="o_dashboard_column">
+                                <div class="dashboard_card card_non_referred_aov">
+                                    <h3>Non-Referred AOV</h3>
+                                    <div class="centered_value percentage_value">
+                                        <field name="non_referred_aov"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+
+                <!-- Custom CSS for Dashboard Styling -->
+                <xpath expr="//header" position="inside">
+                    <style>
+                        header {
+                        width: 100%;
+                        background-color: #f1f5f8;
+                        border-bottom: 2px solid #007bff;
+                        padding: 10px 0;
+                        }
+                        .header_wrapper {
+                        display: flex;
+                        justify-content: center;
+                        width: 100%;
+                        }
+                        .header_fields {
+                        display: flex;
+                        align-items: center;
+                        gap: 20px;
+                        justify-content: center;
+                        }
+                        .field_wrapper {
+                        display: flex;
+                        flex-direction: column;
+                        }
+                        .field_wrapper label {
+                        font-weight: bold;
+                        color: #333;
+                        }
+                        .o_dashboard {
+                        padding: 20px;
+                        }
+                        .o_dashboard_row {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 20px;
+                        }
+                        .o_dashboard_column {
+                        flex: 1;
+                        min-width: 200px;
+                        max-width: calc(100% / 6); /* Each card will take 1/6th of the row */
+                        }
+                        .dashboard_card {
+                        background-color: #ffffff;
+                        border-radius: 8px;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                        padding: 20px;
+                        text-align: center;
+                        transition: background-color 0.3s ease;
+                        margin-bottom: 20px;
+                        width: 100%;
+                        height: 200px;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                        align-items: center;
+                        position: relative;
+                        }
+                        .dashboard_card h3 {
+                        margin: 0 !important;
+                        font-size: 16px;
+                        color: #666;
+                        }
+                        .dashboard_card h2 {
+                        margin: 5px 0 0 !important;
+                        font-size: 24px;
+                        color: #333;
+                        }
+                        .centered_value {
+                        font-size: 36px;
+                        text-align: center;
+                        margin-top: 10px;
+                        color: #333;
+                        height: 100%;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        }
+                        .percentage_value {
+                        font-weight: normal;
+                        }
+                        .bottom_left_value {
+                        font-size: 24px;
+                        color: #333;
+                        position: absolute;
+                        bottom: 10px;
+                        left: 10px;
+                        margin: 0;
+                        }
+                        /* Specific card styles */
+                        .card_total_orders {
+                        background-color: #ffeeba;
+                        border-left: 5px solid #ffc107;
+                        }
+                        .card_total_premium_orders {
+                        background-color: #f5c6cb;
+                        border-left: 5px solid #e83e8c;
+                        }
+                        .card_new_customers {
+                        background-color: #d4edda;
+                        border-left: 5px solid #28a745;
+                        }
+                        .card_within_30_days {
+                        background-color: #cce5ff;
+                        border-left: 5px solid #007bff;
+                        }
+                        .card_premium_reorders {
+                        background-color: #f8d7da;
+                        border-left: 5px solid #dc3545;
+                        }
+                        .card_new_premium_orders {
+                        background-color: #d1ecf1;
+                        border-left: 5px solid #17a2b8;
+                        }
+                        .card_new_referral_users {
+                        background-color: #e2f0d9;
+                        border-left: 5px solid #6aa84f;
+                        }
+                        .card_referred_aov {
+                        background-color: #ffebd6;
+                        border-left: 5px solid #ffa500;
+                        }
+                        .card_non_referred_aov {
+                        background-color: #f8f8f8;
+                        border-left: 5px solid #808080;
+                        }
+                        .dashboard_card:hover {
+                        background-color: #f1f1f1;
+                        }
+                        @media (max-width: 768px) {
+                        .header_fields {
+                        flex-direction: column;
+                        align-items: stretch;
+                        }
+                        .field_wrapper {
+                        margin-bottom: 10px;
+                        }
+                        .o_dashboard_row {
+                        flex-direction: column;
+                        }
+                        }
+                    </style>
+                </xpath>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action Definition -->
+    <record id="action_dashboard_data" model="ir.actions.act_window">
+        <field name="name">dashboard</field>
+        <field name="res_model">new.customer.analysis.summary</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_dashboard_data_dashboard"/>
+        <field name="res_id">1</field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_dashboard_data"
+              name="OKR Dashboard"
+              parent="sale.sale_order_menu"
+              action="action_dashboard_data"/>
+</odoo>

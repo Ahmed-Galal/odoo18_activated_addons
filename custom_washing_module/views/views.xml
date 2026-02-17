@@ -1,0 +1,71 @@
+<odoo>
+    <data>
+        <!-- Action to open the Washing Service form -->
+        <record id="action_washing_service" model="ir.actions.act_window">
+            <field name="name">Washing Service</field>
+            <field name="res_model">washing.service</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        <!-- Action to list all Washing Services -->
+        <record id="action_washing_service_list" model="ir.actions.act_window">
+            <field name="name">Washing Services</field>
+            <field name="res_model">washing.service</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <!-- Form view for Washing Service -->
+        <record id="view_washing_service_form" model="ir.ui.view">
+            <field name="name">washing.service.form</field>
+            <field name="model">washing.service</field>
+            <field name="arch" type="xml">
+                <form string="Washing Service">
+                    <header>
+                        <!-- Buttons in header -->
+
+                        <button name="create_sale_order" type="object" string="Create Sale Order" class="oe_highlight"
+                                invisible="sale_order_id != False"/>
+
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="name" required="1"/>
+                            <field name="phone" readonly="1"/>
+                            <field name="washing_type" required="1"/>
+                            <field name="service_date" default="fields.Date.today()"/>
+                            <field name="price" readonly="1"/>
+                            <field name="note"/>
+                        </group>
+                        <group>
+                            <field name="sale_order_id" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- List view for Washing Service -->
+        <record id="view_washing_service_tree" model="ir.ui.view">
+            <field name="name">washing.service.tree</field>
+            <field name="model">washing.service</field>
+            <field name="arch" type="xml">
+                <tree string="Washing Services">
+                    <field name="name" string="Customer"/>
+                    <field name="washing_type" string="Washing Type"/>
+                    <field name="service_date" string="Service Date"/>
+                    <field name="price" string="Price"/>
+                    <field name="sale_order_id" string="Sale Order"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Menu item to create new Washing Service -->
+        <menuitem id="menu_create_washing_service" name="Create Washing Service" action="action_washing_service"/>
+
+        <!-- Menu item to list Washing Services -->
+        <menuitem id="menu_washing_service_list" name="Washing Services" action="action_washing_service_list"
+                  parent="menu_washing_service"/>
+
+        <!-- Parent Menu item for Washing Service -->
+        <menuitem id="menu_washing_service" name="Washing Service"/>
+    </data>
+</odoo>

@@ -1,0 +1,96 @@
+<odoo>
+    <data>
+        <record id="view_vendor_bill_form_inherit" model="ir.ui.view">
+            <field name="name">account.move.vendor.bill.form.inherit</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <header>
+                    <!-- Show buttons only for vendor bills -->
+                    <button name="action_submit_for_approval" type="object" string="Submit for Approval"
+                            invisible="state != 'draft' or move_type != 'in_invoice'"/>
+                    <button name="action_approve_bill" type="object" string="Approve"
+                            invisible="state != 'waiting_approval' or move_type != 'in_invoice'"/>
+                    <button name="action_reject_bill" type="object" string="Reject"
+                            invisible="state != 'waiting_approval' or move_type != 'in_invoice'"/>
+                    <!-- Reset to Draft Button -->
+                    <button name="button_draft" type="object" string="Reset to Draft"
+                            class="oe_highlight"
+                            invisible="state != 'waiting_approval' "/>
+                </header>
+
+                <!-- Modify the statusbar to include 'waiting_approval' but only for vendor bills -->
+                <xpath expr="//field[@name='state']" position="attributes">
+                    <attribute name="widget">statusbar</attribute>
+                    <attribute name="statusbar_visible">draft,waiting_approval,posted</attribute>
+                    <attribute name="statusbar_click">True</attribute>
+                </xpath>
+
+                <!-- Modify the statusbar to hide 'waiting_approval' for non-vendor bills -->
+                <xpath expr="//field[@name='state']" position="attributes">
+                    <attribute name="widget">statusbar</attribute>
+                    <!-- Add 'waiting_approval' conditionally only for vendor bills -->
+                    <attribute name="statusbar_visible">draft,posted
+                        <expr if="move_type == 'in_invoice'">,waiting_approval</expr>
+                    </attribute>
+                    <attribute name="statusbar_click">True</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_in_invoice_bill_tree_inherit" model="ir.ui.view">
+            <field name="name">view.in.invoice.bill.tree.inherit</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_in_invoice_bill_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list" position="inside">
+                    <!-- Add the Create Date field -->
+                    <field name="create_date" string="Create Date" widget="datetime"/>
+                    <field name="approval_date" string="Approval Date" widget="date"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- actions opening views on models -->
+        <!--
+            <record model="ir.actions.act_window" id="bill_approval.action_window">
+              <field name="name">bill_approval window</field>
+              <field name="res_model">bill_approval.bill_approval</field>
+              <field name="view_mode">tree,form</field>
+            </record>
+        -->
+
+        <!-- server action to the one above -->
+        <!--
+            <record model="ir.actions.server" id="bill_approval.action_server">
+              <field name="name">bill_approval server</field>
+              <field name="model_id" ref="model_bill_approval_bill_approval"/>
+              <field name="state">code</field>
+              <field name="code">
+                action = {
+                  "type": "ir.actions.act_window",
+                  "view_mode": "tree,form",
+                  "res_model": model._name,
+                }
+              </field>
+            </record>
+        -->
+
+        <!-- Top menu item -->
+        <!--
+            <menuitem name="bill_approval" id="bill_approval.menu_root"/>
+        -->
+        <!-- menu categories -->
+        <!--
+            <menuitem name="Menu 1" id="bill_approval.menu_1" parent="bill_approval.menu_root"/>
+            <menuitem name="Menu 2" id="bill_approval.menu_2" parent="bill_approval.menu_root"/>
+        -->
+        <!-- actions -->
+        <!--
+            <menuitem name="List" id="bill_approval.menu_1_list" parent="bill_approval.menu_1"
+                      action="bill_approval.action_window"/>
+            <menuitem name="Server to list" id="bill_approval" parent="bill_approval.menu_2"
+                      action="bill_approval.action_server"/>
+        -->
+    </data>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="credit_note_reason_return_to_stock_no_damage_us" model="credit.note.reason">
+            <field name="name">Return to Stock (No Damage, Issue from Us)</field>
+            <field name="action">return_to_stock_no_damage_us</field>
+        </record>
+        <record id="credit_note_reason_return_to_stock_damage_us" model="credit.note.reason">
+            <field name="name">Return to Stock and Scrap (Damage, Issue from Us)</field>
+            <field name="action">return_to_stock_damage_us</field>
+        </record>
+        <record id="credit_note_reason_return_to_stock_no_damage_shipping" model="credit.note.reason">
+            <field name="name">Return to Stock (No Damage, Issue from Shipping)</field>
+            <field name="action">return_to_stock_no_damage_shipping</field>
+        </record>
+        <record id="credit_note_reason_return_to_stock_damage_shipping" model="credit.note.reason">
+            <field name="name">Return to Stock and Scrap (Damage, Issue from Shipping)</field>
+            <field name="action">return_to_stock_damage_shipping</field>
+        </record>
+        <record id="credit_note_reason_replace_return_to_stock_no_damage_us" model="credit.note.reason">
+            <field name="name">Return to Stock (No Damage, Issue from Us) and Replace order</field>
+            <field name="action">replace_return_to_stock_no_damage_us</field>
+        </record>
+        <record id="credit_note_reason_replace_return_to_stock_damage_us" model="credit.note.reason">
+            <field name="name">Return to Stock (Damage, Issue from Us) and Replace order</field>
+            <field name="action">replace_return_to_stock_damage_us</field>
+        </record>
+        <record id="credit_note_reason_replace_return_to_stock_no_damage_shipping" model="credit.note.reason">
+            <field name="name">Return to Stock (No Damage, Issue from Shipping) and Replace order</field>
+            <field name="action">replace_return_to_stock_no_damage_shipping</field>
+        </record>
+        <record id="credit_note_reason_replace_return_to_stock_damage_shipping" model="credit.note.reason">
+            <field name="name">Return to Stock (Damage, Issue from Shipping) and Replace order</field>
+            <field name="action">replace_return_to_stock_damage_shipping</field>
+        </record>
+        <record id="credit_note_reason_change_dosage" model="credit.note.reason">
+            <field name="name">Change dosage</field>
+            <field name="action">change_dosage</field>
+        </record>
+        <record id="credit_note_reason_return_to_stock_damage_preparation" model="credit.note.reason">
+            <field name="name">Return to Stock and Scrap (Damage, Issue from Preparation)</field>
+            <field name="action">return_to_stock_damage_preparation</field>
+        </record>
+        <record id="credit_note_reason_replace_return_to_stock_damage_preparation" model="credit.note.reason">
+            <field name="name">Return to Stock (Damage, Issue from Preparation) and Replace order</field>
+            <field name="action">replace_return_to_stock_damage_preparation</field>
+        </record>
+    </data>
+</odoo>

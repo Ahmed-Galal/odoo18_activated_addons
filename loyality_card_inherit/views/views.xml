@@ -1,0 +1,40 @@
+<odoo>
+    <record id="view_loyalty_card_tree_inherit" model="ir.ui.view">
+        <field name="name">loyalty.card.tree.inherit</field>
+        <field name="model">loyalty.card</field>
+        <field name="inherit_id" ref="loyalty.loyalty_card_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="partner_mobile"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_loyalty_card_form_inherit" model="ir.ui.view">
+        <field name="name">loyalty.card.form.inherit</field>
+        <field name="model">loyalty.card</field>
+        <field name="inherit_id" ref="loyalty.loyalty_card_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="before">
+                <field name="partner_mobile"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_loyalty_rule_tree_inherit" model="ir.ui.view">
+    <field name="name">loyalty.rule.tree.inherit</field>
+    <field name="model">loyalty.rule</field>
+    <field name="inherit_id" ref="loyalty.loyalty_rule_view_form"/>
+    <field name="arch" type="xml">
+        <!-- Add a new field to the tree view -->
+                <xpath expr="//field[@name='product_ids']" position="attributes">
+		            <attribute name="string">apply/add products</attribute>
+        </xpath>
+        <xpath expr="//field[@name='product_ids']" position="after">
+            <field name="required_one_of" widget="many2many_tags"/>
+            <field name="products_to_replace" widget="many2many_tags"/>
+        </xpath>
+    </field>
+</record>
+
+
+</odoo>
+

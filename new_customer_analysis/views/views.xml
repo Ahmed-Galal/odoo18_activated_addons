@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_pivot_inherit" model="ir.ui.view">
+        <field name="name">sale.order.pivot.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sale_order_pivot"/>
+        <field name="arch" type="xml">
+            <!-- Ensure this xpath expression correctly points to the pivot definition -->
+            <xpath expr="//pivot" position="inside">
+                <field name="is_first_order" type="measure" operator="sum" string="New Customers"/>
+                <field name="total_discount_incl_tax" type="measure" operator="sum"
+                       string="Total Discount (Incl. Tax)"/>
+                <field name="total_discount_excl_tax" type="measure" operator="sum"
+                       string="Total Discount (Excl. Tax)"/>
+                <field name="total_sales_incl_discount" type="measure" operator="sum"/>
+                <field name="total_sales_excl_discount" type="measure" operator="sum" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_purchasequotation_document_inherit" inherit_id="purchase.report_purchasequotation_document">
+        <xpath expr="//table[@class='table table-sm mt-4']/thead/tr/th[@name='th_quantity']" position="after">
+            <th class="text-right">Price</th>
+            <th class="text-right">Discount (%)</th>
+        </xpath>
+
+        <!-- Update the body of the table to display price and discount information -->
+        <xpath expr="//table[@class='table table-sm mt-4']/tbody" position="replace">
+            <t t-foreach="o.order_line" t-as="order_line">
+                <tr t-att-class="'bg-200 fw-bold o_line_section' if order_line.display_type == 'line_section' else 'fst-italic o_line_note' if order_line.display_type == 'line_note' else ''">
+                    <t t-if="not order_line.display_type">
+                        <td id="product">
+                            <span t-field="order_line.name"/>
+                        </td>
+                        <td class="text-center">
+                            <span t-field="order_line.date_planned"/>
+                        </td>
+                        <td class="text-end">
+                            <span t-field="order_line.product_qty"/>
+                            <span t-field="order_line.product_uom" groups="uom.group_uom"/>
+                            <span t-if="order_line.product_packaging_id">
+                                (<span t-field="order_line.product_packaging_qty" t-options='{"widget": "integer"}'/> <span t-field="order_line.product_packaging_id"/>)
+                            </span>
+                        </td>
+
+                        <!-- Add new columns for price and discount here -->
+                        <td class="text-right">
+                            <span t-field="order_line.price_unit"/>
+                        </td>
+                        <td class="text-right">
+                            <span t-field="order_line.discount"/>%
+                        </td>
+                    </t>
+                    <t t-else="">
+                        <td colspan="99" id="section">
+                            <span t-field="order_line.name"/>
+                        </td>
+                    </t>
+                </tr>
+            </t>
+        </xpath>
+    </template>
+</odoo>
